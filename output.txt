@@ -1,0 +1,44 @@
+student_name: Иванов Иван
+topic_name:   Разработка парсера текстовых описаний
+date:         2026-09-13
+
+student_name: Петрова Анна
+topic_name:   Алгоритмы сортировки в C++
+date:         2026-09-14
+
+student_name: Сидоров Пётр
+topic_name:   База данных для библиотеки
+date:         2026-09-15
+
+student_name: Кузнецова Мария
+topic_name:   Веб-приложение на React
+date:         2026-09-16
+
+student_name: Смирнов Алексей
+topic_name:   Нейронные сети для классификации изображений
+date:         2026-09-17
+
+student_name: Волкова Ольга
+topic_name:   Система контроля версий
+date:         2026-09-18
+
+student_name: Морозов Дмитрий
+topic_name:   Игра на Unity: платформер
+date:         2026-09-19
+
+student_name: Новикова Екатерина
+topic_name:   Мобильное приложение для заметок
+date:         2026-09-20
+
+student_name: Фёдоров Николай
+topic_name:   Клиент-серверный чат на сокетах
+date:         2026-09-21
+
+student_name: Романова Дарья
+topic_name:   Анализ временных рядов
+date:         2026-09-22
+
+student_name: 
+topic_name:   
+date:         0000-00-00 is not a valid date
+

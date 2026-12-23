@@ -1,0 +1,14 @@
+BasedOnStyle: LLVM
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+NamespaceIndentation: All
+
+# Скобка на той же строке (K&R / Attach)
+BreakBeforeBraces: Attach
+
+# Пробелы внутри круглых скобок: ( iostream ist )
+SpacesInParentheses: true
+
+# Метки доступа: private:/public: на 4 пробела (на уровне тела класса)
+AccessModifierOffset: 0

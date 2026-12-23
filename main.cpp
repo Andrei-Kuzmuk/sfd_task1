@@ -15,72 +15,175 @@
 */
 // Темы работ: имя студента (строка), название темы (строка), дата выдачи
 
+#include <chrono>
+#include <fstream>
 #include <iostream>
+#include <optional>
+#include <regex>
 #include <string>
 #include <vector>
-#include <chrono>
 
+namespace {
+    using std::cin;
+    using std::cout;
+    using std::iostream;
+    using std::size_t;
+    using std::stoi;
+    using std::string;
+    using std::chrono::day;
+    using std::chrono::month;
+    using std::chrono::year;
+    using std::chrono::year_month_day;
+}; // namespace
 
-typedef std::string str_t;
-typedef std::chrono::year_month_day date_t;
+bool isNumber( const string &s ) {
+    static const std::regex re( R"(^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$)" );
+    return std::regex_match( s, re );
+}
 
-
-class TopicWork
-{
-public:
-    str_t student_name;
-    str_t topic_name;
-    date_t date;
-
-    TopicWork(str_t student_name, str_t topic_name, std::chrono::year_month_day date)
-    {
+struct TopicWork {
+    public:
+    string student_name = {};
+    string topic_name = {};
+    year_month_day date = {};
+    TopicWork( string student_name, string topic_name, year_month_day date ) {
         this->student_name = student_name;
         this->topic_name = topic_name;
         this->date = date;
     }
+    TopicWork( string line ) {
+        std::regex re(
+            R"re("([^"]*)"[^"]*"([^"]*)"\D*(\d{4})\.(\d{2})\.(\d{2}))re" );
+        std::smatch m;
+        if ( std::regex_search( line, m, re ) ) {
+            this->student_name = m[1];
+            this->topic_name = m[2];
+            this->date = year_month_day{
+                year{ stoi( m[3].str() ) },
+                month{ static_cast<unsigned>( stoi( m[4].str() ) ) },
+                day{ static_cast<unsigned>( stoi( m[5].str() ) ) } };
+        }
+    }
 };
-std::ostream & operator << ( std::ostream & os, const TopicWork & obj )
-{
-    os  << "student_name: " << obj.student_name
-        << "\ntopic_name:   " << obj.topic_name
-        << "\ndate:         " << obj.date
-        << std::endl;
+std::ostream &operator<<( std::ostream &os, const TopicWork &obj ) {
+    os << "student_name: " << obj.student_name
+       << "\ntopic_name:   " << obj.topic_name << "\ndate:         " << obj.date
+       << std::endl;
     return os;
 }
 
+class TopicsWorks {
+    private:
+    std::vector<TopicWork> data;
 
-int main()
-{
-    std::vector<TopicWork> topics_works;
-
-    str_t line;
-    str_t buf[2];
-    std::size_t begin = 0, end = 0;
-
-    std::cout << "input:" << std::endl;
-    while ( std::getline( std::cin, line ) )
-    {
-        begin = 0;
-        for ( int n = 0; n < 2; ++n )
-        {
-            begin = line.find( '"', begin );
-            end = line.find( '"', begin + 1 );
-            buf[n] = line.substr( begin + 1, end - begin - 1 );
-            begin = end + 1;
-        }
-        end = line.find( '.', begin );
-    
-        topics_works.push_back( TopicWork(
-            buf[0], buf[1], date_t{
-                std::chrono::year  { std::stoi( line.substr( end - 4, 4 ) ) },
-                std::chrono::month { (unsigned int)std::stoi( line.substr( end + 1, 2 ) ) },
-                std::chrono::day   { (unsigned int)std::stoi( line.substr( end + 4, 2 ) ) }
-            }
-        ) );
+    public:
+    void load_ist( std::istream &ist ) {
+        string line;
+        while ( std::getline( ist, line ) )
+            if ( !line.empty() )
+                data.emplace_back( line );
     }
-    std::cout << std::endl;
-    for ( auto i : topics_works )
-        std::cout << i << std::endl;
+
+    void load_file( const string &file_name ) {
+        std::ifstream file( file_name );
+        if ( !file ) {
+            std::cerr << "No file\n";
+            return;
+        }
+        string line;
+        while ( std::getline( file, line ) )
+            if ( !line.empty() )
+                data.emplace_back( line );
+    }
+    ~TopicsWorks() = default;
+    TopicWork &operator[]( std::size_t i ) { return data[i]; }
+    const TopicWork &operator[]( std::size_t i ) const { return data[i]; }
+    size_t size() const { return data.size(); }
+
+    void add( TopicWork tw ) { this->data.push_back( tw ); }
+    void add( string tw ) { this->data.emplace_back( tw ); }
+};
+std::ostream &operator<<( std::ostream &os, const TopicsWorks &obj ) {
+    size_t size = obj.size();
+    for ( size_t i = 0; i < size; ++i )
+        os << obj[i] << '\n';
+    return os;
+}
+
+class Menu {
+    private:
+    inline static const string help = "Режимы работы:\n"
+                                      "0) Выход\n"
+                                      "1) Вывести это сообщение\n"
+                                      "2) Чтение данных с файла\n"
+                                      "3) Чтение данных с консоли\n"
+                                      "4) Вывод данных в файл\n"
+                                      "5) Вывод данных в консоль\n";
+    static const int mod_count = 5;
+
+    TopicsWorks db;
+
+    void mod_dialog( int n ) {
+        string line;
+        switch ( n ) {
+        case 1: {
+            cout << this->help;
+            break;
+        }
+        case 2: {
+            cout << "input file name:\n>>> ";
+            cin >> line;
+            this->db.load_file( line );
+            break;
+        }
+        case 3: {
+            cout << "input topic work:\n>>> ";
+            cin >> line;
+            this->db.add( line );
+            break;
+        }
+        case 4: {
+            cout << "input file name:\n>>> ";
+            cin >> line;
+            std::ofstream file( line );
+            if ( !file ) {
+                std::cerr << "Error: No file\n";
+                return;
+            }
+            file << this->db;
+            break;
+        }
+        case 5: {
+            cout << this->db;
+            break;
+        }
+        }
+    }
+
+    public:
+    void start() {
+        cout << this->help;
+        string line;
+        while ( 1 ) {
+            cout << "input mod:\n>>> ";
+            cin >> line;
+            if ( isNumber( line ) ) {
+                int n = stoi( line );
+                if ( 0 <= n <= this->mod_count ) {
+                    if ( n == 0 )
+                        return;
+                    this->mod_dialog( n );
+                } else
+                    cout << "0 <= mod <= " << this->mod_count << '\n';
+            } else
+                cout << "Invalid input\n";
+        }
+    }
+};
+
+int main() {
+    auto main_menu = Menu();
+    main_menu.start();
 
     return 0;
 }
