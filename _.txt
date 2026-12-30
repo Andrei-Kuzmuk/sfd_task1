@@ -1,0 +1,309 @@
+./main.cpp: In member function «void Menu::sort()»:
+./main.cpp:147:30: error: не найден метод для преобразования в «(const std::ranges::__sort_fn) (TopicsWorks&, Menu::sort()::<lambda(const auto:13&, const auto:14&)>&, std::string TopicWork::*)»
+  147 |             std::ranges::sort( db, cmp, &TopicWork::student_name );
+      |             ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/include/c++/16/algorithm:65,
+                 from ./main.cpp:18:
+  • there are 2 candidates
+    /usr/include/c++/16/bits/ranges_algo.h:2477:10:
+     2477 |   struct __sort_fn
+          |          ^~~~~~~~~
+    • кандидат 1: «template<class _Iter, class _Sent, class _Comp, class _Proj>  requires (random_access_iterator<_Iter>) && (sentinel_for<_Sent, _Iter>) && (sortable<_Iter, _Comp, _Proj>) constexpr _Iter std::ranges::__sort_fn::operator()(_Iter, _Sent, _Comp, _Proj) const»
+      /usr/include/c++/16/bits/ranges_algo.h:2483:7:
+       2483 |       operator()(_Iter __first, _Sent __last,
+            |       ^~~~~~~~
+      • template argument deduction/substitution failed:
+        • constraints not satisfied
+In file included from /usr/include/c++/16/bits/stl_iterator_base_types.h:73,
+                 from /usr/include/c++/16/bits/stl_algobase.h:64,
+                 from /usr/include/c++/16/algorithm:62:
+          • /usr/include/c++/16/bits/iterator_concepts.h: In substitution of «template<class _Iter, class _Sent, class _Comp, class _Proj>  requires (random_access_iterator<_Iter>) && (sentinel_for<_Sent, _Iter>) && (sortable<_Iter, _Comp, _Proj>) constexpr _Iter std::ranges::__sort_fn::operator()(_Iter, _Sent, _Comp, _Proj) const [с _Iter = TopicsWorks; _Sent = Menu::sort()::<lambda(const auto:13&, const auto:14&)>; _Comp = std::__cxx11::basic_string<char> TopicWork::*; _Proj = std::identity]»:
+          • required from here
+            ./main.cpp:147:30:   
+              147 |             std::ranges::sort( db, cmp, &TopicWork::student_name );
+                  |             ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+          • required for the satisfaction of «input_or_output_iterator<_Iter>» [с _Iter = TopicsWorks]
+            /usr/include/c++/16/bits/iterator_concepts.h:634:13:   
+              634 |     concept input_or_output_iterator
+                  |             ^~~~~~~~~~~~~~~~~~~~~~~~
+          • required for the satisfaction of «input_iterator<_Iter>» [с _Iter = TopicsWorks]
+            /usr/include/c++/16/bits/iterator_concepts.h:656:13:   
+              656 |     concept input_iterator = input_or_output_iterator<_Iter>
+                  |             ^~~~~~~~~~~~~~
+          • required for the satisfaction of «forward_iterator<_Iter>» [с _Iter = TopicsWorks]
+            /usr/include/c++/16/bits/iterator_concepts.h:667:13:   
+              667 |     concept forward_iterator = input_iterator<_Iter>
+                  |             ^~~~~~~~~~~~~~~~
+          • required for the satisfaction of «bidirectional_iterator<_Iter>» [с _Iter = TopicsWorks]
+            /usr/include/c++/16/bits/iterator_concepts.h:672:13:   
+              672 |     concept bidirectional_iterator = forward_iterator<_Iter>
+                  |             ^~~~~~~~~~~~~~~~~~~~~~
+          • required for the satisfaction of «random_access_iterator<_Iter>» [с _Iter = TopicsWorks]
+            /usr/include/c++/16/bits/iterator_concepts.h:682:13:   
+              682 |     concept random_access_iterator = bidirectional_iterator<_Iter>
+                  |             ^~~~~~~~~~~~~~~~~~~~~~
+          • in requirements with «_Iter __i» [с _Iter = TopicsWorks]
+            /usr/include/c++/16/bits/iterator_concepts.h:635:9:   
+              635 |       = requires(_Iter __i) { { *__i } -> __detail::__can_reference; }
+                  |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+          • the required expression «* __i» is invalid
+            /usr/include/c++/16/bits/iterator_concepts.h:635:33:
+              635 |       = requires(_Iter __i) { { *__i } -> __detail::__can_reference; }
+                  |                                 ^~~~
+          • set «-fconcepts-diagnostics-depth=» to at least 2 for more detail
+    • кандидат 2: «template<class _Range, class _Comp, class _Proj>  requires (random_access_range<_Range>) && (sortable<decltype(std::ranges::__access::__begin((declval<_Container&>)())), _Comp, _Proj>) constexpr std::ranges::borrowed_iterator_t<_Range> std::ranges::__sort_fn::operator()(_Range&&, _Comp, _Proj) const»
+      /usr/include/c++/16/bits/ranges_algo.h:2507:7:
+       2507 |       operator()(_Range&& __r, _Comp __comp = {}, _Proj __proj = {}) const
+            |       ^~~~~~~~
+      • template argument deduction/substitution failed:
+        • constraints not satisfied
+In file included from /usr/include/c++/16/bits/ranges_algobase.h:38,
+                 from /usr/include/c++/16/bits/ranges_algo.h:39:
+          • /usr/include/c++/16/bits/ranges_base.h: In substitution of «template<class _Range, class _Comp, class _Proj>  requires (random_access_range<_Range>) && (sortable<decltype(std::ranges::__access::__begin((declval<_Container&>)())), _Comp, _Proj>) constexpr std::ranges::borrowed_iterator_t<_Range> std::ranges::__sort_fn::operator()(_Range&&, _Comp, _Proj) const [с _Range = TopicsWorks&; _Comp = Menu::sort()::<lambda(const auto:13&, const auto:14&)>; _Proj = std::__cxx11::basic_string<char> TopicWork::*]»:
+          • required from here
+            ./main.cpp:147:30:   
+              147 |             std::ranges::sort( db, cmp, &TopicWork::student_name );
+                  |             ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+          • required for the satisfaction of «range<_Tp>» [с _Tp = TopicsWorks&]
+            /usr/include/c++/16/bits/ranges_base.h:510:13:   
+              510 |     concept range = requires(_Tp& __t)
+                  |             ^~~~~
+          • required for the satisfaction of «input_range<_Tp>» [с _Tp = TopicsWorks&]
+            /usr/include/c++/16/bits/ranges_base.h:601:13:   
+              601 |     concept input_range = range<_Tp> && input_iterator<iterator_t<_Tp>>;
+                  |             ^~~~~~~~~~~
+          • required for the satisfaction of «forward_range<_Tp>» [с _Tp = TopicsWorks&]
+            /usr/include/c++/16/bits/ranges_base.h:605:13:   
+              605 |     concept forward_range
+                  |             ^~~~~~~~~~~~~
+          • required for the satisfaction of «bidirectional_range<_Tp>» [с _Tp = TopicsWorks&]
+            /usr/include/c++/16/bits/ranges_base.h:610:13:   
+              610 |     concept bidirectional_range
+                  |             ^~~~~~~~~~~~~~~~~~~
+          • required for the satisfaction of «random_access_range<_Range>» [с _Range = TopicsWorks&]
+            /usr/include/c++/16/bits/ranges_base.h:615:13:   
+              615 |     concept random_access_range
+                  |             ^~~~~~~~~~~~~~~~~~~
+          • in requirements with «_Tp& __t» [с _Tp = TopicsWorks&]
+            /usr/include/c++/16/bits/ranges_base.h:510:21:   
+              510 |     concept range = requires(_Tp& __t)
+                  |                     ^~~~~~~~~~~~~~~~~~
+              511 |       {
+                  |       ~              
+              512 |         ranges::begin(__t);
+                  |         ~~~~~~~~~~~~~~~~~~~
+              513 |         ranges::end(__t);
+                  |         ~~~~~~~~~~~~~~~~~
+              514 |       };
+                  |       ~              
+          • the required expression «std::ranges::_Cpo::begin(__t)» is invalid
+            /usr/include/c++/16/bits/ranges_base.h:512:22:
+              512 |         ranges::begin(__t);
+                  |         ~~~~~~~~~~~~~^~~~~
+          • the required expression «std::ranges::_Cpo::end(__t)» is invalid
+            /usr/include/c++/16/bits/ranges_base.h:513:20:
+              513 |         ranges::end(__t);
+                  |         ~~~~~~~~~~~^~~~~
+./main.cpp:150:30: error: не найден метод для преобразования в «(const std::ranges::__sort_fn) (TopicsWorks&, Menu::sort()::<lambda(const auto:13&, const auto:14&)>&, std::string TopicWork::*)»
+  150 |             std::ranges::sort( db, cmp, &TopicWork::topic_name );
+      |             ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  • there are 2 candidates
+    /usr/include/c++/16/bits/ranges_algo.h:2477:10:
+     2477 |   struct __sort_fn
+          |          ^~~~~~~~~
+    • кандидат 1: «template<class _Iter, class _Sent, class _Comp, class _Proj>  requires (random_access_iterator<_Iter>) && (sentinel_for<_Sent, _Iter>) && (sortable<_Iter, _Comp, _Proj>) constexpr _Iter std::ranges::__sort_fn::operator()(_Iter, _Sent, _Comp, _Proj) const»
+      /usr/include/c++/16/bits/ranges_algo.h:2483:7:
+       2483 |       operator()(_Iter __first, _Sent __last,
+            |       ^~~~~~~~
+      • template argument deduction/substitution failed:
+        • constraints not satisfied
+          • /usr/include/c++/16/bits/iterator_concepts.h: In substitution of «template<class _Iter, class _Sent, class _Comp, class _Proj>  requires (random_access_iterator<_Iter>) && (sentinel_for<_Sent, _Iter>) && (sortable<_Iter, _Comp, _Proj>) constexpr _Iter std::ranges::__sort_fn::operator()(_Iter, _Sent, _Comp, _Proj) const [с _Iter = TopicsWorks; _Sent = Menu::sort()::<lambda(const auto:13&, const auto:14&)>; _Comp = std::__cxx11::basic_string<char> TopicWork::*; _Proj = std::identity]»:
+          • required from here
+            ./main.cpp:150:30:   
+              150 |             std::ranges::sort( db, cmp, &TopicWork::topic_name );
+                  |             ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+          • required for the satisfaction of «input_or_output_iterator<_Iter>» [с _Iter = TopicsWorks]
+            /usr/include/c++/16/bits/iterator_concepts.h:634:13:   
+              634 |     concept input_or_output_iterator
+                  |             ^~~~~~~~~~~~~~~~~~~~~~~~
+          • required for the satisfaction of «input_iterator<_Iter>» [с _Iter = TopicsWorks]
+            /usr/include/c++/16/bits/iterator_concepts.h:656:13:   
+              656 |     concept input_iterator = input_or_output_iterator<_Iter>
+                  |             ^~~~~~~~~~~~~~
+          • required for the satisfaction of «forward_iterator<_Iter>» [с _Iter = TopicsWorks]
+            /usr/include/c++/16/bits/iterator_concepts.h:667:13:   
+              667 |     concept forward_iterator = input_iterator<_Iter>
+                  |             ^~~~~~~~~~~~~~~~
+          • required for the satisfaction of «bidirectional_iterator<_Iter>» [с _Iter = TopicsWorks]
+            /usr/include/c++/16/bits/iterator_concepts.h:672:13:   
+              672 |     concept bidirectional_iterator = forward_iterator<_Iter>
+                  |             ^~~~~~~~~~~~~~~~~~~~~~
+          • required for the satisfaction of «random_access_iterator<_Iter>» [с _Iter = TopicsWorks]
+            /usr/include/c++/16/bits/iterator_concepts.h:682:13:   
+              682 |     concept random_access_iterator = bidirectional_iterator<_Iter>
+                  |             ^~~~~~~~~~~~~~~~~~~~~~
+          • in requirements with «_Iter __i» [с _Iter = TopicsWorks]
+            /usr/include/c++/16/bits/iterator_concepts.h:635:9:   
+              635 |       = requires(_Iter __i) { { *__i } -> __detail::__can_reference; }
+                  |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+          • the required expression «* __i» is invalid
+            /usr/include/c++/16/bits/iterator_concepts.h:635:33:
+              635 |       = requires(_Iter __i) { { *__i } -> __detail::__can_reference; }
+                  |                                 ^~~~
+    • кандидат 2: «template<class _Range, class _Comp, class _Proj>  requires (random_access_range<_Range>) && (sortable<decltype(std::ranges::__access::__begin((declval<_Container&>)())), _Comp, _Proj>) constexpr std::ranges::borrowed_iterator_t<_Range> std::ranges::__sort_fn::operator()(_Range&&, _Comp, _Proj) const»
+      /usr/include/c++/16/bits/ranges_algo.h:2507:7:
+       2507 |       operator()(_Range&& __r, _Comp __comp = {}, _Proj __proj = {}) const
+            |       ^~~~~~~~
+      • template argument deduction/substitution failed:
+        • constraints not satisfied
+          • /usr/include/c++/16/bits/ranges_base.h: In substitution of «template<class _Range, class _Comp, class _Proj>  requires (random_access_range<_Range>) && (sortable<decltype(std::ranges::__access::__begin((declval<_Container&>)())), _Comp, _Proj>) constexpr std::ranges::borrowed_iterator_t<_Range> std::ranges::__sort_fn::operator()(_Range&&, _Comp, _Proj) const [с _Range = TopicsWorks&; _Comp = Menu::sort()::<lambda(const auto:13&, const auto:14&)>; _Proj = std::__cxx11::basic_string<char> TopicWork::*]»:
+          • required from here
+            ./main.cpp:150:30:   
+              150 |             std::ranges::sort( db, cmp, &TopicWork::topic_name );
+                  |             ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+          • required for the satisfaction of «range<_Tp>» [с _Tp = TopicsWorks&]
+            /usr/include/c++/16/bits/ranges_base.h:510:13:   
+              510 |     concept range = requires(_Tp& __t)
+                  |             ^~~~~
+          • required for the satisfaction of «input_range<_Tp>» [с _Tp = TopicsWorks&]
+            /usr/include/c++/16/bits/ranges_base.h:601:13:   
+              601 |     concept input_range = range<_Tp> && input_iterator<iterator_t<_Tp>>;
+                  |             ^~~~~~~~~~~
+          • required for the satisfaction of «forward_range<_Tp>» [с _Tp = TopicsWorks&]
+            /usr/include/c++/16/bits/ranges_base.h:605:13:   
+              605 |     concept forward_range
+                  |             ^~~~~~~~~~~~~
+          • required for the satisfaction of «bidirectional_range<_Tp>» [с _Tp = TopicsWorks&]
+            /usr/include/c++/16/bits/ranges_base.h:610:13:   
+              610 |     concept bidirectional_range
+                  |             ^~~~~~~~~~~~~~~~~~~
+          • required for the satisfaction of «random_access_range<_Range>» [с _Range = TopicsWorks&]
+            /usr/include/c++/16/bits/ranges_base.h:615:13:   
+              615 |     concept random_access_range
+                  |             ^~~~~~~~~~~~~~~~~~~
+          • in requirements with «_Tp& __t» [с _Tp = TopicsWorks&]
+            /usr/include/c++/16/bits/ranges_base.h:510:21:   
+              510 |     concept range = requires(_Tp& __t)
+                  |                     ^~~~~~~~~~~~~~~~~~
+              511 |       {
+                  |       ~              
+              512 |         ranges::begin(__t);
+                  |         ~~~~~~~~~~~~~~~~~~~
+              513 |         ranges::end(__t);
+                  |         ~~~~~~~~~~~~~~~~~
+              514 |       };
+                  |       ~              
+          • the required expression «std::ranges::_Cpo::begin(__t)» is invalid
+            /usr/include/c++/16/bits/ranges_base.h:512:22:
+              512 |         ranges::begin(__t);
+                  |         ~~~~~~~~~~~~~^~~~~
+          • the required expression «std::ranges::_Cpo::end(__t)» is invalid
+            /usr/include/c++/16/bits/ranges_base.h:513:20:
+              513 |         ranges::end(__t);
+                  |         ~~~~~~~~~~~^~~~~
+./main.cpp:153:30: error: не найден метод для преобразования в «(const std::ranges::__sort_fn) (TopicsWorks&, Menu::sort()::<lambda(const auto:13&, const auto:14&)>&, std::chrono::year_month_day TopicWork::*)»
+  153 |             std::ranges::sort( db, cmp, &TopicWork::date );
+      |             ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  • there are 2 candidates
+    /usr/include/c++/16/bits/ranges_algo.h:2477:10:
+     2477 |   struct __sort_fn
+          |          ^~~~~~~~~
+    • кандидат 1: «template<class _Iter, class _Sent, class _Comp, class _Proj>  requires (random_access_iterator<_Iter>) && (sentinel_for<_Sent, _Iter>) && (sortable<_Iter, _Comp, _Proj>) constexpr _Iter std::ranges::__sort_fn::operator()(_Iter, _Sent, _Comp, _Proj) const»
+      /usr/include/c++/16/bits/ranges_algo.h:2483:7:
+       2483 |       operator()(_Iter __first, _Sent __last,
+            |       ^~~~~~~~
+      • template argument deduction/substitution failed:
+        • constraints not satisfied
+          • /usr/include/c++/16/bits/iterator_concepts.h: In substitution of «template<class _Iter, class _Sent, class _Comp, class _Proj>  requires (random_access_iterator<_Iter>) && (sentinel_for<_Sent, _Iter>) && (sortable<_Iter, _Comp, _Proj>) constexpr _Iter std::ranges::__sort_fn::operator()(_Iter, _Sent, _Comp, _Proj) const [с _Iter = TopicsWorks; _Sent = Menu::sort()::<lambda(const auto:13&, const auto:14&)>; _Comp = std::chrono::year_month_day TopicWork::*; _Proj = std::identity]»:
+          • required from here
+            ./main.cpp:153:30:   
+              153 |             std::ranges::sort( db, cmp, &TopicWork::date );
+                  |             ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+          • required for the satisfaction of «input_or_output_iterator<_Iter>» [с _Iter = TopicsWorks]
+            /usr/include/c++/16/bits/iterator_concepts.h:634:13:   
+              634 |     concept input_or_output_iterator
+                  |             ^~~~~~~~~~~~~~~~~~~~~~~~
+          • required for the satisfaction of «input_iterator<_Iter>» [с _Iter = TopicsWorks]
+            /usr/include/c++/16/bits/iterator_concepts.h:656:13:   
+              656 |     concept input_iterator = input_or_output_iterator<_Iter>
+                  |             ^~~~~~~~~~~~~~
+          • required for the satisfaction of «forward_iterator<_Iter>» [с _Iter = TopicsWorks]
+            /usr/include/c++/16/bits/iterator_concepts.h:667:13:   
+              667 |     concept forward_iterator = input_iterator<_Iter>
+                  |             ^~~~~~~~~~~~~~~~
+          • required for the satisfaction of «bidirectional_iterator<_Iter>» [с _Iter = TopicsWorks]
+            /usr/include/c++/16/bits/iterator_concepts.h:672:13:   
+              672 |     concept bidirectional_iterator = forward_iterator<_Iter>
+                  |             ^~~~~~~~~~~~~~~~~~~~~~
+          • required for the satisfaction of «random_access_iterator<_Iter>» [с _Iter = TopicsWorks]
+            /usr/include/c++/16/bits/iterator_concepts.h:682:13:   
+              682 |     concept random_access_iterator = bidirectional_iterator<_Iter>
+                  |             ^~~~~~~~~~~~~~~~~~~~~~
+          • in requirements with «_Iter __i» [с _Iter = TopicsWorks]
+            /usr/include/c++/16/bits/iterator_concepts.h:635:9:   
+              635 |       = requires(_Iter __i) { { *__i } -> __detail::__can_reference; }
+                  |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+          • the required expression «* __i» is invalid
+            /usr/include/c++/16/bits/iterator_concepts.h:635:33:
+              635 |       = requires(_Iter __i) { { *__i } -> __detail::__can_reference; }
+                  |                                 ^~~~
+    • кандидат 2: «template<class _Range, class _Comp, class _Proj>  requires (random_access_range<_Range>) && (sortable<decltype(std::ranges::__access::__begin((declval<_Container&>)())), _Comp, _Proj>) constexpr std::ranges::borrowed_iterator_t<_Range> std::ranges::__sort_fn::operator()(_Range&&, _Comp, _Proj) const»
+      /usr/include/c++/16/bits/ranges_algo.h:2507:7:
+       2507 |       operator()(_Range&& __r, _Comp __comp = {}, _Proj __proj = {}) const
+            |       ^~~~~~~~
+      • template argument deduction/substitution failed:
+        • constraints not satisfied
+          • /usr/include/c++/16/bits/ranges_base.h: In substitution of «template<class _Range, class _Comp, class _Proj>  requires (random_access_range<_Range>) && (sortable<decltype(std::ranges::__access::__begin((declval<_Container&>)())), _Comp, _Proj>) constexpr std::ranges::borrowed_iterator_t<_Range> std::ranges::__sort_fn::operator()(_Range&&, _Comp, _Proj) const [с _Range = TopicsWorks&; _Comp = Menu::sort()::<lambda(const auto:13&, const auto:14&)>; _Proj = std::chrono::year_month_day TopicWork::*]»:
+          • required from here
+            ./main.cpp:153:30:   
+              153 |             std::ranges::sort( db, cmp, &TopicWork::date );
+                  |             ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+          • required for the satisfaction of «range<_Tp>» [с _Tp = TopicsWorks&]
+            /usr/include/c++/16/bits/ranges_base.h:510:13:   
+              510 |     concept range = requires(_Tp& __t)
+                  |             ^~~~~
+          • required for the satisfaction of «input_range<_Tp>» [с _Tp = TopicsWorks&]
+            /usr/include/c++/16/bits/ranges_base.h:601:13:   
+              601 |     concept input_range = range<_Tp> && input_iterator<iterator_t<_Tp>>;
+                  |             ^~~~~~~~~~~
+          • required for the satisfaction of «forward_range<_Tp>» [с _Tp = TopicsWorks&]
+            /usr/include/c++/16/bits/ranges_base.h:605:13:   
+              605 |     concept forward_range
+                  |             ^~~~~~~~~~~~~
+          • required for the satisfaction of «bidirectional_range<_Tp>» [с _Tp = TopicsWorks&]
+            /usr/include/c++/16/bits/ranges_base.h:610:13:   
+              610 |     concept bidirectional_range
+                  |             ^~~~~~~~~~~~~~~~~~~
+          • required for the satisfaction of «random_access_range<_Range>» [с _Range = TopicsWorks&]
+            /usr/include/c++/16/bits/ranges_base.h:615:13:   
+              615 |     concept random_access_range
+                  |             ^~~~~~~~~~~~~~~~~~~
+          • in requirements with «_Tp& __t» [с _Tp = TopicsWorks&]
+            /usr/include/c++/16/bits/ranges_base.h:510:21:   
+              510 |     concept range = requires(_Tp& __t)
+                  |                     ^~~~~~~~~~~~~~~~~~
+              511 |       {
+                  |       ~              
+              512 |         ranges::begin(__t);
+                  |         ~~~~~~~~~~~~~~~~~~~
+              513 |         ranges::end(__t);
+                  |         ~~~~~~~~~~~~~~~~~
+              514 |       };
+                  |       ~              
+          • the required expression «std::ranges::_Cpo::begin(__t)» is invalid
+            /usr/include/c++/16/bits/ranges_base.h:512:22:
+              512 |         ranges::begin(__t);
+                  |         ~~~~~~~~~~~~~^~~~~
+          • the required expression «std::ranges::_Cpo::end(__t)» is invalid
+            /usr/include/c++/16/bits/ranges_base.h:513:20:
+              513 |         ranges::end(__t);
+                  |         ~~~~~~~~~~~^~~~~
+Режимы работы:
+0) Выход
+1) Вывести это сообщение
+2) Чтение данных с файла
+3) Чтение данных с консоли
+4) Вывод данных в файл
+5) Вывод данных в консоль
+input mod:
+>>> 

@@ -15,14 +15,17 @@
 */
 // Темы работ: имя студента (строка), название темы (строка), дата выдачи
 
+#include <algorithm>
 #include <chrono>
 #include <fstream>
+#include <functional>
 #include <iostream>
 #include <optional>
+#include <ranges>
 #include <regex>
 #include <string>
-#include <vector>
 #include <utility>
+#include <vector>
 
 namespace {
     using std::cin;
@@ -48,9 +51,9 @@ struct TopicWork {
     string topic_name = {};
     year_month_day date = {};
     TopicWork( string student_name, string topic_name, year_month_day date )
-    : student_name( std::move( student_name ) ),
-        topic_name( std::move( topic_name ) ),
-        date( date ) {}
+        : student_name( std::move( student_name ) ),
+          topic_name( std::move( topic_name ) ), date( date ) {}
+
     TopicWork( string line ) {
         std::regex re(
             R"re("([^"]*)"[^"]*"([^"]*)"\D*(\d{4})\.(\d{2})\.(\d{2}))re" );
@@ -66,9 +69,8 @@ struct TopicWork {
     }
 };
 std::ostream &operator<<( std::ostream &os, const TopicWork &obj ) {
-    os << "student_name: " << obj.student_name
-       << "\ntopic_name: " << obj.topic_name << "\ndate: " << obj.date
-       << std::endl;
+    os << "student_name:\t" << obj.student_name << "\ntopic_name:\t"
+       << obj.topic_name << "\ndate:\t\t" << obj.date << std::endl;
     return os;
 }
 
@@ -102,6 +104,11 @@ class TopicsWorks {
 
     void add( TopicWork tw ) { this->data.push_back( tw ); }
     void add( string tw ) { this->data.emplace_back( tw ); }
+
+    auto begin() { return data.begin(); }
+    auto end() { return data.end(); }
+    auto begin() const { return data.begin(); }
+    auto end() const { return data.end(); }
 };
 std::ostream &operator<<( std::ostream &os, const TopicsWorks &obj ) {
     size_t size = obj.size();
@@ -118,31 +125,99 @@ class Menu {
                                       "2) Чтение данных с файла\n"
                                       "3) Чтение данных с консоли\n"
                                       "4) Вывод данных в файл\n"
-                                      "5) Вывод данных в консоль\n";
-    static const int mod_count = 5;
+                                      "5) Вывод данных в консоль\n"
+                                      "6) Сортировка\n"
+                                      "7) Фильтр\n";
+    static const int mod_count = 7;
+
     TopicsWorks db;
+    bool is_filter = false;
+    year_month_day filter_a, filter_b;
+
+    void sort() {
+        cout << "input sort key:\n"
+                "0 - exit; 1 - student_name; 2 - topic_name; 3 - date; "
+                "-N - revers sort\n>>> ";
+        int n;
+        cin >> n;
+        if ( std::abs( n ) > 3 ) {
+            cout << "Invalid input\n";
+            return;
+        }
+        if ( n == 0 )
+            return;
+
+        auto cmp = [n]( const auto &a, const auto &b ) {
+            return n < 0 ? a > b : a < b;
+        };
+        switch ( std::abs( n ) ) {
+        case 1:
+            std::ranges::sort( db, cmp, &TopicWork::student_name );
+            break;
+        case 2:
+            std::ranges::sort( db, cmp, &TopicWork::topic_name );
+            break;
+        case 3:
+            std::ranges::sort( db, cmp, &TopicWork::date );
+            break;
+        }
+    }
+
+    void set_filter() {
+        year_month_day a, b;
+        string line;
+        cout << "change filter date input range [a, b]\nor del filter input "
+                "-\n>>> ";
+        cin >> line;
+        if ( line[0] == '-' ) {
+            this->is_filter = false;
+            return;
+        }
+        std::regex re( R"((\d{4})\.(\d{2})\.(\d{2}))" );
+        std::sregex_iterator it( line.begin(), line.end(), re ), end;
+        auto get = []( const std::smatch &m ) {
+            return year_month_day{
+                year{ std::stoi( m[1] ) },
+                month{ static_cast<unsigned>( stoi( m[2] ) ) },
+                day{ static_cast<unsigned>( stoi( m[3] ) ) } };
+        };
+        a = get( *it++ );
+        b = get( *it );
+        if ( a.ok() && b.ok() && a <= b ) {
+            this->filter_a = a;
+            this->filter_b = b;
+            this->is_filter = true;
+        } else
+            cout << "invalid date\n";
+    }
+
+    void print_filter( std::ostream &os ) {
+        size_t size = this->db.size();
+        for ( size_t i = 0; i < size; ++i ) {
+            auto t = this->db[i].date;
+            if ( this->filter_a <= t && t <= this->filter_b )
+                os << this->db[i] << '\n';
+        }
+    }
 
     static bool valid_mod( int n ) { return n >= 0 && n <= mod_count; }
 
     void mod_dialog( int n ) {
         string line;
         switch ( n ) {
-        case 1: {
+        case 1:
             cout << this->help;
             break;
-        }
-        case 2: {
+        case 2:
             cout << "input file name:\n>>> ";
             cin >> line;
             this->db.load_file( line );
             break;
-        }
-        case 3: {
+        case 3:
             cout << "input topic work:\n>>> ";
             cin >> line;
             this->db.add( line );
             break;
-        }
         case 4: {
             cout << "input file name:\n>>> ";
             cin >> line;
@@ -151,13 +226,24 @@ class Menu {
                 std::cerr << "Error: No file\n";
                 return;
             }
-            file << this->db;
+            if ( this->is_filter )
+                this->print_filter( file );
+            else
+                file << this->db;
             break;
         }
-        case 5: {
-            cout << this->db;
+        case 5:
+            if ( this->is_filter )
+                this->print_filter( cout );
+            else
+                cout << this->db;
             break;
-        }
+        case 6:
+            this->sort();
+            break;
+        case 7:
+            this->set_filter();
+            break;
         }
     }
 
