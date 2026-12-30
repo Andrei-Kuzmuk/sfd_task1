@@ -22,6 +22,7 @@
 #include <regex>
 #include <string>
 #include <vector>
+#include <utility>
 
 namespace {
     using std::cin;
@@ -46,11 +47,10 @@ struct TopicWork {
     string student_name = {};
     string topic_name = {};
     year_month_day date = {};
-    TopicWork( string student_name, string topic_name, year_month_day date ) {
-        this->student_name = student_name;
-        this->topic_name = topic_name;
-        this->date = date;
-    }
+    TopicWork( string student_name, string topic_name, year_month_day date )
+    : student_name( std::move( student_name ) ),
+        topic_name( std::move( topic_name ) ),
+        date( date ) {}
     TopicWork( string line ) {
         std::regex re(
             R"re("([^"]*)"[^"]*"([^"]*)"\D*(\d{4})\.(\d{2})\.(\d{2}))re" );
@@ -67,7 +67,7 @@ struct TopicWork {
 };
 std::ostream &operator<<( std::ostream &os, const TopicWork &obj ) {
     os << "student_name: " << obj.student_name
-       << "\ntopic_name:   " << obj.topic_name << "\ndate:         " << obj.date
+       << "\ntopic_name: " << obj.topic_name << "\ndate: " << obj.date
        << std::endl;
     return os;
 }
@@ -120,8 +120,9 @@ class Menu {
                                       "4) Вывод данных в файл\n"
                                       "5) Вывод данных в консоль\n";
     static const int mod_count = 5;
-
     TopicsWorks db;
+
+    static bool valid_mod( int n ) { return n >= 0 && n <= mod_count; }
 
     void mod_dialog( int n ) {
         string line;
@@ -169,7 +170,7 @@ class Menu {
             cin >> line;
             if ( isNumber( line ) ) {
                 int n = stoi( line );
-                if ( 0 <= n <= this->mod_count ) {
+                if ( valid_mod( n ) ) {
                     if ( n == 0 )
                         return;
                     this->mod_dialog( n );
